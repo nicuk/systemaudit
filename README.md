@@ -257,18 +257,19 @@ list down to medium and low severity.
 
 ## Is My Code Safe?
 
-**Yes. 100%.**
-
-- Read-only access through GitHub's official API
-- Nothing is stored or cached after the scan
-- Your code is never shared with anyone or used to train AI models
-- Only you see the results
+- Read-only access through GitHub's official API — we never request write scopes
+- Source is not stored or cached after the scan completes
+- The free scan is fully deterministic: your code is never sent to a language model
+- Paid tiers send the selected files to a third-party LLM provider for the
+  interpretation layer. That is one external processor — so "nobody ever sees it"
+  would not be true, and we would rather say which step involves whom
+- Only you see your results
 
 ---
 
 ## Tested & Verified
 
-We don't ship and hope — we measure everything.
+We don't ship and hope — we measure. The grading below is ours, run against a corpus we assembled; it catches regressions reliably and proves nothing to a sceptic. The externally checkable numbers are the ones with denominators, further down.
 
 SystemAudit is continuously tested against a **corpus of 10 real public codebases** spanning different sizes (800 to 600K+ lines of code), languages (TypeScript, Python, Go, Ruby), and architectures (utility libraries, full-stack apps, monorepos, open-source frameworks).
 
@@ -276,7 +277,7 @@ Every report is graded on 4 dimensions: factual accuracy, free tier reliability,
 
 | Metric | Result |
 |---|---|
-| **Overall quality score** | **10/10** (measured, automated) |
+| **Overall quality score** | **10/10 against our own rubric** — we designed the four dimensions and chose the corpus, so read this as a regression signal, not an independent grade |
 | **Free scan reliability** | **10/10** — up from 5.9 after hardening |
 | **Cost estimate accuracy** | Capped to real-world engineering benchmarks — no inflated scare numbers |
 | **Project size accuracy** | Hybrid estimation using GitHub's language data + sampled calibration — no more counting config files or dependencies as "your code" |
