@@ -228,7 +228,7 @@ Pricing adapts to your project's actual source code size — detected automatica
 | Health score & structure quality | ✓ | ✓ | ✓ | ✓ |
 | Dependency graph & import analysis | ✓ | ✓ | ✓ | ✓ |
 | Feature verification | ✓ | ✓ | ✓ | ✓ |
-| Architecture map | Preview | Full | Full | Full |
+| Architecture map | Preview after email unlock | Full | Full | Full |
 | Medium & low severity locations | Email unlock | ✓ | ✓ | ✓ |
 | Private repository support | — | ✓ | ✓ | ✓ |
 | Key files analyzed | Up to 40 | Up to 40 | Up to 80 | Up to 150 |
@@ -240,10 +240,17 @@ Pricing adapts to your project's actual source code size — detected automatica
 Project size is measured using **real source code only** — config files, lock files, dependencies, and generated code are automatically excluded so you're never overcharged.
 
 **On what the free tier includes.** Critical and high-severity findings show
-their exact location at every tier, including free. What the paid tiers buy is
-depth, not urgency: the AI interpretation layer, business translation, the
-remediation roadmap, private repositories, PDF export, and the full location
-list down to medium and low severity.
+their exact location and a one-line explanation of what they mean at every tier,
+including an anonymous free scan. Nothing urgent is ever behind a payment.
+
+The three tiers answer different questions rather than giving more of the same
+answer. The free scan tells you **what is wrong and where it is**. The email
+unlock — still free, no payment — adds **how bad it is and how to approach it**:
+who fixes each finding, the architecture read (dependency loops, single points
+of failure, unused code), the preview of the system map, and medium and low
+severity locations. The paid tiers answer **what to do, in what order, and what
+it will cost**: the AI interpretation layer, business translation, the
+remediation roadmap, the full system map, private repositories and PDF export.
 
 **Enterprise systems (150K+ lines)?** [Talk to us](mailto:nic@systemaudit.dev) — dedicated analysis with a 30-minute walkthrough call.
 
