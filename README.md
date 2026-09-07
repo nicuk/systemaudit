@@ -29,6 +29,36 @@ SystemAudit gives you the same core insights in under 3 minutes — starting at 
 
 ---
 
+## What's New — September 2026
+
+**Every finding now shows its evidence.** The deterministic layer always produced
+file-and-line evidence; it now reaches the report instead of stopping at the
+server. Each finding carries the file, the line number and a redacted snippet,
+so you can open the code and judge it yourself rather than taking a verdict on
+trust.
+
+**Urgent findings are never paywalled.** If the scan finds a live credential or
+a critical flaw, you see exactly where it is — file, line, masked snippet — with
+no signup and no payment. Withholding the location of an exposed secret behind a
+paywall is not a business model we're willing to run. Lower-severity locations
+and the full report remain part of the paid tiers.
+
+**Coverage is stated, not implied.** Every report now says how many files were
+analysed out of how many exist, e.g. *"Analysed 80 of 214 files."* The scanner
+reads a prioritised subset rather than cloning the whole repository, so an empty
+finding list means *nothing found in what we read* — never *nothing wrong*. You
+should not have to guess at the denominator.
+
+**Fewer false positives.** The pattern rules gained three guards: declaration
+lines (a rule table naming its own patterns no longer matches itself), a
+context window (a JSON-LD block spanning several lines is no longer read as an
+injection sink), and a validator check (request input is only flagged where
+nothing validates it). Measured against a real 41,000-line TypeScript codebase,
+this took the raw pattern output from 13 matches to 2 — and both survivors were
+genuine.
+
+---
+
 ## What You Get
 
 | What You See | Why It Matters |
@@ -193,10 +223,14 @@ Pricing adapts to your project's actual source code size — detected automatica
 | **Project size** | Any | Up to 30K lines | 30K–75K lines | 75K–150K lines |
 | **Price** | $0 | **$49** | **$99** | **$199** |
 | Security & vulnerability scan | ✓ | ✓ | ✓ | ✓ |
+| **Exact location of critical & high findings** | **✓** | ✓ | ✓ | ✓ |
+| **Scan coverage stated (N of M files)** | **✓** | ✓ | ✓ | ✓ |
 | Health score & structure quality | ✓ | ✓ | ✓ | ✓ |
 | Dependency graph & import analysis | ✓ | ✓ | ✓ | ✓ |
 | Feature verification | ✓ | ✓ | ✓ | ✓ |
 | Architecture map | Preview | Full | Full | Full |
+| Medium & low severity locations | Email unlock | ✓ | ✓ | ✓ |
+| Private repository support | — | ✓ | ✓ | ✓ |
 | Key files analyzed | Up to 40 | Up to 40 | Up to 80 | Up to 150 |
 | AI-powered deep analysis | — | ✓ | ✓ | ✓ |
 | Business risk translation | — | ✓ | ✓ | ✓ |
@@ -204,6 +238,12 @@ Pricing adapts to your project's actual source code size — detected automatica
 | Remediation roadmap & PDF | — | ✓ | ✓ | ✓ |
 
 Project size is measured using **real source code only** — config files, lock files, dependencies, and generated code are automatically excluded so you're never overcharged.
+
+**On what the free tier includes.** Critical and high-severity findings show
+their exact location at every tier, including free. What the paid tiers buy is
+depth, not urgency: the AI interpretation layer, business translation, the
+remediation roadmap, private repositories, PDF export, and the full location
+list down to medium and low severity.
 
 **Enterprise systems (150K+ lines)?** [Talk to us](mailto:nic@systemaudit.dev) — dedicated analysis with a 30-minute walkthrough call.
 
@@ -290,7 +330,18 @@ This is why our reports cite specific files and line numbers for security findin
 
 This repository contains the **open-source scanner engine** powering the deterministic analysis layer of [systemaudit.dev](https://systemaudit.dev). It handles file analysis, dependency extraction, security pattern detection, import graph analysis, and health scoring — all rule-based, zero AI cost.
 
-The hosted product adds the AI interpretation layer: architecture diagrams, evidence-based risk scoring, business translation, executive summaries, AI readiness assessment, and the investment-ready remediation plan.
+The hosted product adds the AI interpretation layer: architecture diagrams,
+evidence-based risk scoring, business translation, executive summaries, AI
+readiness assessment, and the investment-ready remediation plan.
+
+**Where the September 2026 changes live.** The evidence channel, coverage
+reporting and the never-gated severity rule are part of the hosted product at
+[systemaudit.dev](https://systemaudit.dev) — they govern how findings are
+presented, gated and verified, which is report behaviour rather than scanner
+behaviour. This repository remains the deterministic engine: language and
+framework detection, dependency extraction, import-graph analysis and health
+scoring. Run it yourself for raw detection; use the hosted product for the
+interpreted report.
 
 <details>
 <summary><strong>Getting Started</strong></summary>
