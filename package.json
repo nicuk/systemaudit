@@ -1,7 +1,7 @@
 {
   "name": "systemscope",
   "version": "0.1.0",
-  "description": "Open-source codebase scanner: file structure analysis, dependency extraction, complexity metrics, and health scoring for any GitHub repository.",
+  "description": "Open-source codebase scanner: file structure, languages, npm dependencies and project health checks for any GitHub repository.",
   "main": "src/scanner/index.ts",
   "type": "module",
   "scripts": {
@@ -12,9 +12,7 @@
   "keywords": [
     "codebase-analysis",
     "code-audit",
-    "dependency-graph",
     "static-analysis",
-    "architecture-mapping",
     "technical-debt",
     "code-health",
     "github-api",

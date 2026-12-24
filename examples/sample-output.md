@@ -1,63 +1,59 @@
 # Sample Scan Output
 
-This is an example of what the open-source scanner produces when scanning a repository.
+This is the open-source scanner's own output for `expressjs/express`, run on December 24, 2026 with `npm run scan -- https://github.com/expressjs/express`. Lines of code are partly estimated from file sizes.
 
 ```
 ============================================================
-  vercel/next.js
-  The React Framework
+  expressjs/express
+  Fast, unopinionated, minimalist web framework for node.
 ============================================================
 
-  Files:         4,832
-  Lines of Code: 487,291
-  Dependencies:  142
-  Max Depth:     12
+  Files:         216
+  Lines of Code: 18,146
+  Dependencies:  44
+  Max Depth:     6
 
   Languages:
-    TypeScript     72.3%  ████████████████████████  (3,201 files)
-    JavaScript     14.1%  █████                     (892 files)
-    CSS             4.8%  ██                        (156 files)
-    Rust            3.2%  █                         (89 files)
-    Shell           2.1%  █                         (67 files)
-    MDX             1.9%                            (211 files)
-    JSON            1.6%                            (216 files)
-
-  Detected Pattern: Monorepo (Multi-Package)
-  Primary Ecosystem: node
+    JavaScript      79.2%  ██████████████████████████  (142 files)
+    Markdown        18.2%  ██████  (4 files)
+    YAML             1.8%  █  (7 files)
+    JSON             0.6%    (1 files)
+    HTML             0.1%    (8 files)
+    CSS              0.1%    (4 files)
 
   Health Check:
     ✓ README    ✓ License    ✓ CI/CD
-    ✓ Tests     ✓ Linter     ✓ TypeScript
-    ✓ Docker    ✗ Env Example
-    ✓ Platform Deploy    ✓ Security Tooling
-
-  Security Scan:
-    Secrets:       0 found
-    .env files:    0 committed
-    Risk level:    clean ✓
+    ✓ Tests     ✓ Linter     ✗ TypeScript
+    ✗ Docker    ✗ Env Example
 
   Largest Files:
-    packages/next/src/server/next-server.ts           2,847 LOC  [high]
-    packages/next/src/build/webpack-config.ts         2,312 LOC  [high]
-    packages/next/src/client/components/router.tsx    1,956 LOC  [high]
-    packages/next/src/server/render.tsx               1,734 LOC  [high]
-    packages/next/src/build/index.ts                  1,621 LOC  [high]
+    test/app.router.js                               746 LOC  [high]
+    test/res.sendFile.js                             678 LOC  [high]
+    test/express.urlencoded.js                       669 LOC  [high]
+    lib/response.js                                  627 LOC  [high]
+    test/express.json.js                             592 LOC  [high]
+
+  Top-Level Structure:
+    /.github
+    /examples
+    /lib
+    /test
 
   Entry Points:
-    → packages/next/src/server/index.ts
-    → packages/next/src/client/index.ts
-    → packages/create-next-app/index.ts
-
-  Health Score: 82/100
+    → examples/auth/index.js
+    → examples/content-negotiation/index.js
+    → examples/cookie-sessions/index.js
+    → examples/cookies/index.js
+    → examples/downloads/index.js
 
 ============================================================
   Scan complete. Full JSON available via --json flag.
 ============================================================
 ```
 
-## What the Full Report Adds (via systemaudit.dev)
+## What the Hosted Product Adds (via systemaudit.dev)
 
-The CLI scan above provides the structural foundation. When you run the same repo through [systemaudit.dev](https://systemaudit.dev), the AI analysis layer adds:
+The CLI scan above provides the structural foundation. When you run the same repo through [systemaudit.dev](https://systemaudit.dev), you get the security scan and grades for free. The $49 Full Audit adds:
 
 **For developers:**
 - **Architecture Diagram** — Mermaid.js visualization of component relationships

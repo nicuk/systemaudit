@@ -4,8 +4,10 @@
 
 ### Know exactly what's in your codebase — before it costs you.
 
-**Paste a GitHub link. Get a full system health report in under 3 minutes.**
-Architecture map, hidden risks, security scan, business-ready cost estimates, and a prioritized fix plan — no developer needed.
+**Paste a GitHub link. Get a free scan in under 3 minutes.**
+Security and secrets scan, architecture map and health grades, free. A $49 Full Audit adds ranked risks, cost estimates and a fix plan.
+
+This repository holds the open-source structure scanner. The security rules and the AI analysis are part of the hosted product and are not published here ([what's in this repository](#open-source)).
 
 [![Try Free Scan](https://img.shields.io/badge/Try_Free_Scan-systemaudit.dev-7c3aed?style=for-the-badge)](https://systemaudit.dev)
 &nbsp;&nbsp;
@@ -25,7 +27,7 @@ Most founders, CTOs, and investors have no idea what's actually inside their cod
 - Your team says "it works" but nobody can explain the architecture to a non-technical stakeholder
 
 **A traditional code audit costs $5,000–$16,000 and takes 1–3 weeks.**
-SystemAudit gives you the same core insights in under 3 minutes — starting at $49.
+SystemAudit doesn't replace one. It shows you in minutes what a scan can find, so you know what is worth paying a person to look at.
 
 ---
 
@@ -81,12 +83,12 @@ genuine.
 ```
 1. Go to systemaudit.dev
 2. Paste any GitHub repository URL
-3. Get your full report in under 3 minutes
+3. Get your scan results in under 3 minutes
 ```
 
 That's it. No setup. No install. No developer required.
 
-The system automatically detects your project's real source code size — excluding config files, lock files, and dependencies — and adjusts the depth of analysis accordingly. From early-stage MVPs to complex multi-module platforms, you get accurate sizing and fair pricing.
+The system automatically detects your project's real source code size — excluding config files, lock files, and dependencies — and adjusts the depth of analysis accordingly.
 
 ---
 
@@ -100,7 +102,7 @@ Scan your repo. See the architecture, risks, and health score in plain English. 
 ### Investors & Acquirers
 > "We're doing due diligence on a tech company. How do we evaluate their codebase?"
 
-Get an instant technical overview — architecture quality, security posture, dependency risks, and maintenance burden — in minutes instead of weeks. Export the PDF and attach it to your due diligence package.
+Get an instant technical overview — architecture quality, security posture, dependency risks, and maintenance burden — in minutes instead of weeks. If a buyer or investor will rely on the result, ask for the [due diligence review](https://systemaudit.dev/due-diligence), which a person checks and signs.
 
 ### CTOs & Tech Leads
 > "We ship fast but I'm not sure what we've accumulated in technical debt."
@@ -198,9 +200,11 @@ Plus: **Quick wins** your team can start this week, and **who you need** (existi
 
 ## What It Scans
 
-Deep, framework-aware analysis for **50+ languages** across **9 major ecosystems**:
+The hosted scan maps structure, lists dependencies and looks for exposed secrets in projects written in the languages below. Its security checks go deepest on JavaScript and TypeScript: most of its code-level rules, and the check for packages with known vulnerabilities, are built for them, so it finds fewer security problems in other languages.
 
-| Ecosystem | What It Detects |
+Frameworks it recognises:
+
+| Language | Frameworks |
 |---|---|
 | **JavaScript / TypeScript** | Next.js, React, Express, Fastify, Koa |
 | **Python** | Django, FastAPI, Flask |
@@ -216,47 +220,25 @@ Deep, framework-aware analysis for **50+ languages** across **9 major ecosystems
 
 ## Pricing
 
-Pricing adapts to your project's actual source code size — detected automatically. No guesswork, no overcharging.
+| | Price | What you get |
+|---|---|---|
+| **Free scan** | $0 | Every critical and high finding with its exact file and line, handoff and supply chain grades, and your dependencies. Public repositories need no signup; private ones work once you connect GitHub. |
+| **Quick Audit** | $19 | One report, up to 150,000 lines. An AI verdict on each urgent finding (real, false alarm or can't tell) and your top five risks in order. |
+| **Full Audit** | $49 | Any project up to 150,000 lines. Every finding, the whole fix-first plan, cost estimates, AI readiness grade, PDF, and re-scans of that repository. |
+| **Engineer-checked audit** | $299 | Up to 75,000 lines. The Full Audit, with a person checking the findings against your code and signing them. [Request one](https://systemaudit.dev/pricing#engineer-check). |
+| **Due diligence review** | from $1,500 | A signed report for an investor or buyer. [Request one](https://systemaudit.dev/due-diligence). |
 
-| | Free Scan | Starter | Growth | Scale |
-|---|---|---|---|---|
-| **Project size** | Any | Up to 30K lines | 30K–75K lines | 75K–150K lines |
-| **Price** | $0 | **$49** | **$99** | **$199** |
-| Security & vulnerability scan | ✓ | ✓ | ✓ | ✓ |
-| **Exact location of critical & high findings** | **✓** | ✓ | ✓ | ✓ |
-| **Scan coverage stated (N of M files)** | **✓** | ✓ | ✓ | ✓ |
-| Health score & structure quality | ✓ | ✓ | ✓ | ✓ |
-| Dependency graph & import analysis | ✓ | ✓ | ✓ | ✓ |
-| Feature verification | ✓ | ✓ | ✓ | ✓ |
-| Architecture map | Preview after email unlock | Full | Full | Full |
-| Medium & low severity locations | Email unlock | ✓ | ✓ | ✓ |
-| Private repository support | — | ✓ | ✓ | ✓ |
-| Key files analyzed | Up to 40 | Up to 40 | Up to 80 | Up to 150 |
-| AI-powered deep analysis | — | ✓ | ✓ | ✓ |
-| Business risk translation | — | ✓ | ✓ | ✓ |
-| AI Readiness Score (5 dimensions) | — | ✓ | ✓ | ✓ |
-| Remediation roadmap & PDF | — | ✓ | ✓ | ✓ |
+Projects above 150,000 lines are quoted: support@systemaudit.dev.
 
-Project size is measured using **real source code only** — config files, lock files, dependencies, and generated code are automatically excluded so you're never overcharged.
+Your email, with no payment, also unlocks the interactive architecture map, the written architecture overview, and the locations of medium and low findings.
 
-**On what the free tier includes.** Critical and high-severity findings show
-their exact location and a one-line explanation of what they mean at every tier,
-including an anonymous free scan. Nothing urgent is ever behind a payment.
+**Size doesn't change the price** up to 150,000 lines. It changes how many source files the paid analysis reads: up to 80, 160 or 240. Your report says how many it read out of how many you have.
 
-The three tiers answer different questions rather than giving more of the same
-answer. The free scan tells you **what is wrong and where it is**. The email
-unlock — still free, no payment — adds **how bad it is and how to approach it**:
-who fixes each finding, the architecture read (dependency loops, single points
-of failure, unused code), the preview of the system map, and medium and low
-severity locations. The paid tiers answer **what to do, in what order, and what
-it will cost**: the AI interpretation layer, business translation, the
-remediation roadmap, the full system map, private repositories and PDF export.
-
-**Enterprise systems (150K+ lines)?** [Talk to us](mailto:nic@systemaudit.dev) — dedicated analysis with a 30-minute walkthrough call.
+**Money back.** Email us within 14 days for a full refund of a Quick or Full Audit, no reason needed, once per customer.
 
 <div align="center">
 
-[![Get Your Audit](https://img.shields.io/badge/Get_Your_Audit-From_$49-7c3aed?style=for-the-badge)](https://systemaudit.dev)
+[![Start With a Free Scan](https://img.shields.io/badge/Start_With_a_Free_Scan-systemaudit.dev-7c3aed?style=for-the-badge)](https://systemaudit.dev)
 
 </div>
 
@@ -270,7 +252,7 @@ remediation roadmap, the full system map, private repositories and PDF export.
 - Paid tiers send the selected files to a third-party LLM provider for the
   interpretation layer. That is one external processor — so "nobody ever sees it"
   would not be true, and we would rather say which step involves whom
-- Only you see your results
+- A public repository's report opens for anyone who has its link. A private repository's report also checks that the reader is allowed to see it
 
 ---
 
@@ -288,10 +270,10 @@ Every report is graded on 4 dimensions: factual accuracy, free tier reliability,
 | **Free scan reliability** | **10/10** — up from 5.9 after hardening |
 | **Cost estimate accuracy** | Capped to real-world engineering benchmarks — no inflated scare numbers |
 | **Project size accuracy** | Hybrid estimation using GitHub's language data + sampled calibration — no more counting config files or dependencies as "your code" |
-| **AI hallucination rate** | Near-zero — every AI finding is cross-checked against verified facts extracted directly from your code |
+| **AI findings** | Checked against your source. One that can't be tied to a file and line is downgraded or dropped. We have not measured a hallucination rate, so we don't quote one |
 | **Repos tested** | 10 — from 800-line utilities to 600K+ line enterprise platforms |
 
-**Why this matters to you:** When the report says "this will cost $2,000 to fix," that number is grounded in actual code complexity — not a guess. When it says "3 security vulnerabilities found," each one comes with the exact file and line number. And when it classifies your project as "Medium" and prices accordingly, it's measuring real source code — not inflating the count with config files and dependencies.
+**What this doesn't mean:** the free scan still raises false alarms and misses real problems. Every critical and high finding shows its file and line so you can check it. Cost figures are estimates, not quotes.
 
 ---
 
@@ -312,23 +294,23 @@ SystemAudit runs two analysis layers — and the order matters.
 
 **Layer 1: Deterministic analysis (zero AI cost).** Before any language model touches the code, we run a comprehensive static analysis pass. This produces hard evidence: exact vulnerability patterns with file and line references, a full import dependency graph with proven circular dependencies, dependency health flags, structure quality metrics, and verified configuration state. These are facts, not opinions.
 
-**Layer 2: AI interpretation (grounded in Layer 1).** The language model receives the source code alongside all Layer 1 findings as immutable constraints. It cannot contradict them. Its job is to do what AI does well — synthesize patterns, identify architectural concerns, and translate technical findings into business language — while being anchored to evidence it didn't generate.
+**Layer 2: AI interpretation (grounded in Layer 1).** The language model receives the selected source files alongside the Layer 1 findings. It can call an urgent finding a false alarm only by pointing to the code that shows it. Its job is to do what AI does well — synthesize patterns, identify architectural concerns, and translate technical findings into business language — while being anchored to evidence it didn't generate.
 
 This is why our reports cite specific files and line numbers for security findings. It's why the cost estimates are calibrated to actual complexity. And it's why the architecture analysis reflects what's really in the codebase rather than what a model pattern-matched from its training data.
 
 ### Design Decisions That Matter
 
-**Analysis depth scales with project size.** Larger codebases trigger wider file selection with intelligent prioritization — security-critical paths, high-complexity modules, and architectural entry points are always included regardless of project size. The system adapts its coverage to match what each codebase actually needs.
+**Analysis depth scales with project size.** Larger codebases trigger wider file selection with intelligent prioritization — security-critical paths, high-complexity modules, and architectural entry points come first, up to the file limit for the project's size.
 
 **Multi-pass AI architecture.** Different analysis tasks need different approaches. Architectural reasoning requires broad context and creativity. Risk identification demands precision and evidence. Business translation needs accessibility and calibrated cost awareness. Collapsing these into a single prompt degrades all three. Separating them — with the right sequencing and parallelization — produces higher quality at lower latency.
 
 **Progressive value delivery.** The free scan delivers genuine, actionable findings (security vulnerabilities, dependency issues, structure gaps) — not a teaser with blurred content. This creates informed urgency: users who see real problems in their codebase convert because they understand the value of the full analysis, not because they're curious about what's behind a wall.
 
-**Dynamic pricing tied to complexity.** A 10,000-line MVP and a 100,000-line platform are different products requiring different analysis depth. Pricing reflects what the system actually does for each project — more files analyzed, broader coverage, deeper insights — rather than charging a flat rate that overserves small projects and underserves large ones.
+**One price up to 150,000 lines.** Bigger projects cost us more to analyse, but a price you can know before scanning is worth more to a buyer than one that moves with a line count.
 
-**Accurate project sizing.** Most code analysis tools count everything in a repository — config files, lock files, dependencies, generated code — and report wildly inflated numbers. SystemAudit uses a hybrid approach: GitHub's own language analysis data (which filters vendored and generated code), combined with sampled real line counts from your actual source files and language-specific calibration. The result is a project size that matches what a developer would estimate by hand — and pricing that's fair.
+**Accurate project sizing.** Most code analysis tools count everything in a repository — config files, lock files, dependencies, generated code — and report wildly inflated numbers. SystemAudit uses a hybrid approach: GitHub's own language analysis data (which filters vendored and generated code), combined with sampled real line counts from your actual source files and language-specific calibration. Without cloning the repository, it is still an estimate.
 
-**Continuous quality measurement.** Every change to the analysis pipeline is tested against a corpus of 10 real public repositories across multiple languages, sizes, and architectures. Output quality is automatically graded on factual accuracy, reliability, analysis depth, and business translation clarity. The current measured score is 10/10 across all dimensions.
+**Continuous quality measurement.** Every change to the analysis pipeline is tested against a corpus of 10 real public repositories across multiple languages, sizes, and architectures. Output quality is automatically graded on factual accuracy, reliability, analysis depth, and business translation clarity. The current score is 10/10 against that rubric, which is our own.
 
 </details>
 
@@ -336,20 +318,16 @@ This is why our reports cite specific files and line numbers for security findin
 
 ## Open Source
 
-This repository contains the **open-source scanner engine** powering the deterministic analysis layer of [systemaudit.dev](https://systemaudit.dev). It handles file analysis, dependency extraction, security pattern detection, import graph analysis, and health scoring — all rule-based, zero AI cost.
+This repository contains the **structure scanner**: rule-based, no AI, MIT-licensed. For any GitHub repository it reports:
 
-The hosted product adds the AI interpretation layer: architecture diagrams,
-evidence-based risk scoring, business translation, executive summaries, AI
-readiness assessment, and the investment-ready remediation plan.
+- Files, estimated lines of code and the language breakdown
+- npm dependencies from the root `package.json`
+- The largest files, folder structure, entry points and config files
+- Whether there is a README, license, CI, tests, linter, TypeScript, Docker and an example env file
 
-**Where the September 2026 changes live.** The evidence channel, coverage
-reporting and the never-gated severity rule are part of the hosted product at
-[systemaudit.dev](https://systemaudit.dev) — they govern how findings are
-presented, gated and verified, which is report behaviour rather than scanner
-behaviour. This repository remains the deterministic engine: language and
-framework detection, dependency extraction, import-graph analysis and health
-scoring. Run it yourself for raw detection; use the hosted product for the
-interpreted report.
+See [real sample output](examples/sample-output.md).
+
+**Not in this repository:** the security rules, secret detection, vulnerable-package checks, import graph, scores and grades, dependency parsing for other languages, and the AI analysis. Those run only in the hosted product at [systemaudit.dev](https://systemaudit.dev).
 
 <details>
 <summary><strong>Getting Started</strong></summary>
@@ -363,7 +341,7 @@ npm install
 npm run scan -- https://github.com/vercel/next.js
 ```
 
-Requires a `GITHUB_TOKEN` environment variable for private repos or higher rate limits.
+Add `--json` to save the full result to a file. Set a `GITHUB_TOKEN` environment variable for private repos or higher rate limits.
 
 </details>
 
