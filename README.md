@@ -164,6 +164,8 @@ Quick and Full Audits cover projects up to 150,000 lines, with a full refund wit
 
 ## The open-source scanner
 
+[![CI](https://github.com/nicuk/systemaudit/actions/workflows/ci.yml/badge.svg)](https://github.com/nicuk/systemaudit/actions/workflows/ci.yml)
+
 This repository holds the part that reads a project's structure. It has no AI and sends nothing to us: it runs on your machine and talks only to GitHub. You need Node.js 18 or later.
 
 ```bash
@@ -198,9 +200,11 @@ npm run scan -- https://github.com/expressjs/express
 
 ## Contributing
 
-Issues and pull requests are welcome. Good places to start:
+Issues and pull requests are welcome. Run `npm test` and `npm run typecheck` before you open one. The tests use a stand-in for GitHub, so they need no network or token, and the same checks run on every pull request.
 
-- Tests and a CI workflow (there are none yet)
+Good places to start:
+
+- A warning when GitHub's hourly limit runs out partway through a scan (line counts are then estimated and dependencies can be missing, without a message)
 - Dependencies from `requirements.txt`, `pyproject.toml`, `go.mod` and `Cargo.toml`
 - A warning when GitHub cuts short the file list of a very large repository
 - GitLab and Bitbucket support

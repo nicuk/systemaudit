@@ -169,12 +169,17 @@ function selectKeyFiles(files: FileNode[]): FileNode[] {
     const aEntry = isEntryFile(a.path) ? -1 : 0;
     const bEntry = isEntryFile(b.path) ? -1 : 0;
     if (aEntry !== bEntry) return aEntry - bEntry;
-    const aDepth = a.path.split("/").length;
-    const bDepth = b.path.split("/").length;
-    return aDepth - bDepth;
+    return pathDepth(a) - pathDepth(b);
   });
 
-  return [...priority, ...sortedCode].slice(0, KEY_FILE_LIMIT);
+  // Root files first, or a monorepo with more than 30 packages loses its own package.json.
+  const sortedPriority = priority.sort((a, b) => pathDepth(a) - pathDepth(b));
+
+  return [...sortedPriority, ...sortedCode].slice(0, KEY_FILE_LIMIT);
+}
+
+function pathDepth(file: FileNode): number {
+  return file.path.split("/").length;
 }
 
 function isEntryFile(path: string): boolean {
