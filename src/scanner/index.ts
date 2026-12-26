@@ -151,7 +151,7 @@ function checkHealth(files: FileNode[]): ScanResult["healthIndicators"] {
         p.includes("circleci") ||
         p.includes("jenkinsfile")
     ),
-    hasTests: allPaths.some((p) => isTestFile(p)),
+    hasTests: files.some((f) => isTestFile(f.path)),
     hasLinter: allPaths.some(
       (p) =>
         p.includes("eslint") ||

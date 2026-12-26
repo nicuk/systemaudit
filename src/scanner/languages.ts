@@ -108,18 +108,8 @@ const ENTRY_POINT_PATTERNS = [
   "mod.rs",
 ];
 
-const TEST_PATTERNS = [
-  "__tests__",
-  "__test__",
-  "test",
-  "tests",
-  "spec",
-  "specs",
-  ".test.",
-  ".spec.",
-  "_test.go",
-  "_test.py",
-];
+// Matched against whole words of a path, so "latest" and "inspector" don't count.
+const TEST_WORD = /^((unit|conf)?tests?|test(ing|case|cases|data|suite|suites)|specs?)$/i;
 
 const IGNORED_DIRS = new Set([
   "node_modules",
@@ -165,7 +155,19 @@ export function isEntryPoint(path: string): boolean {
 }
 
 export function isTestFile(path: string): boolean {
-  return TEST_PATTERNS.some((p) => path.includes(p));
+  const segments = path.split("/");
+  const name = segments.pop() ?? "";
+  // A document or data file named "spec" or "test" isn't a test by itself.
+  const nameCounts = getLanguage(name) === null || isCodeFile(name);
+  return segments.some(hasTestWord) || (nameCounts && hasTestWord(name));
+}
+
+function hasTestWord(segment: string): boolean {
+  return segment
+    .replace(/([a-z\d])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2")
+    .split(/[^A-Za-z]+/)
+    .some((word) => TEST_WORD.test(word));
 }
 
 export function isIgnoredDir(name: string): boolean {
