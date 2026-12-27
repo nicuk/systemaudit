@@ -33,6 +33,25 @@ describe("the scan command", () => {
     assert.match(stdout, /✗ Docker\s+✗ Env Example/);
     assert.match(stdout, /src\/generated\.ts\s+3000 LOC\s+\[high\]/);
     assert.deepEqual(readdirSync(workDir), []);
+    assert.match(stdout, /Scan complete\./);
+    assert.equal(stderr, "");
+  });
+
+  test("warns when GitHub's limit cuts the scan short", () => {
+    // Two requests for the repository and its tree, and none left for the files.
+    const { status, stdout, stderr } = run(["acme/shop", "--json"], {
+      FAKE_GITHUB_LIMIT: "2",
+      GITHUB_TOKEN: "",
+    });
+    assert.equal(status, 0, stderr);
+    assert.match(stdout, /Dependencies:\s+unknown \(package\.json wasn't read\)\n/);
+    assert.match(stdout, /Scan cut short\./);
+    assert.match(stderr, /INCOMPLETE SCAN: 5 of 5 files couldn't be read/);
+    assert.match(stderr, /hourly limit ran out/);
+    assert.match(stderr, /GITHUB_TOKEN/);
+    const saved = JSON.parse(readFileSync(join(workDir, "scan-acme-shop.json"), "utf8"));
+    assert.equal(saved.unreadFiles.length, 5);
+    assert.ok(saved.unreadFiles.includes("package.json"));
   });
 
   test("saves the same result as JSON with --json", () => {
@@ -42,6 +61,7 @@ describe("the scan command", () => {
     assert.equal(saved.repo.fullName, "acme/shop");
     assert.equal(saved.metrics.totalFiles, 7);
     assert.equal(saved.dependencies.total, 3);
+    assert.deepEqual(saved.unreadFiles, []);
   });
 
   test("explains itself and fails without an address", () => {

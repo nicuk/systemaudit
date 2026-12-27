@@ -12,7 +12,8 @@ export function buildScanResult(
   repo: RepoInfo,
   files: FileNode[],
   fileContents: Map<string, string>,
-  packageData: Record<string, unknown> | null
+  packageData: Record<string, unknown> | null,
+  unreadFiles: string[] = []
 ): ScanResult {
   const metrics = computeMetrics(files, fileContents);
   const dependencies = extractDependencies(packageData);
@@ -26,6 +27,7 @@ export function buildScanResult(
     dependencies,
     structure,
     healthIndicators,
+    unreadFiles,
   };
 }
 

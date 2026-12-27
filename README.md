@@ -193,7 +193,7 @@ npm run scan -- https://github.com/expressjs/express
 <sub>Shortened. [See the full output](examples/sample-output.md).</sub>
 
 - **Save everything as JSON:** add `--json` to the end of the command.
-- **Set a `GITHUB_TOKEN` environment variable** for private repositories or more than one scan an hour. Without one GitHub allows 60 requests an hour, and a scan uses up to 32.
+- **Set a `GITHUB_TOKEN` environment variable** for private repositories or more than one scan an hour. Without one GitHub allows 60 requests an hour, and a scan uses up to 32. If the limit runs out partway, the scan finishes and says how many files it couldn't read.
 - **Know its limits:** it opens up to 30 files and estimates the line counts of the rest from their size. It lists npm dependencies from the root `package.json` only, and the health check goes by file names.
 
 **Not in this repository:** the security rules, key detection, vulnerable-package check, import map, scores and AI analysis. Those run only at [systemaudit.dev](https://systemaudit.dev).
@@ -204,7 +204,6 @@ Issues and pull requests are welcome. Run `npm test` and `npm run typecheck` bef
 
 Good places to start:
 
-- A warning when GitHub's hourly limit runs out partway through a scan (line counts are then estimated and dependencies can be missing, without a message)
 - Dependencies from `requirements.txt`, `pyproject.toml`, `go.mod` and `Cargo.toml`
 - A warning when GitHub cuts short the file list of a very large repository
 - GitLab and Bitbucket support
