@@ -22,7 +22,7 @@ async function main() {
   const token = process.env.GITHUB_TOKEN;
   const repo = await fetchRepoInfo(parsed.owner, parsed.name, token);
   const files = await fetchRepoTree(parsed.owner, parsed.name, repo.defaultBranch, token);
-  const contents = await fetchKeyFiles(parsed.owner, parsed.name, files, token);
+  const { contents, unread, rateLimited } = await fetchKeyFiles(parsed.owner, parsed.name, files, token);
 
   let packageData: Record<string, unknown> | null = null;
   const pkgContent = contents.get("package.json");
@@ -30,7 +30,7 @@ async function main() {
     try { packageData = JSON.parse(pkgContent); } catch { /* skip */ }
   }
 
-  const scan = buildScanResult(repo, files, contents, packageData);
+  const scan = buildScanResult(repo, files, contents, packageData, unread);
 
   console.log("=".repeat(60));
   console.log(`  ${scan.repo.fullName}`);
@@ -39,7 +39,10 @@ async function main() {
 
   console.log(`\n  Files:         ${scan.metrics.totalFiles}`);
   console.log(`  Lines of Code: ${scan.metrics.totalLoc.toLocaleString()}`);
-  console.log(`  Dependencies:  ${scan.dependencies.total}`);
+  const dependencies = unread.includes("package.json")
+    ? "unknown (package.json wasn't read)"
+    : scan.dependencies.total;
+  console.log(`  Dependencies:  ${dependencies}`);
   console.log(`  Max Depth:     ${scan.structure.depth}`);
 
   console.log("\n  Languages:");
@@ -77,7 +80,7 @@ async function main() {
   }
 
   console.log(`\n${"=".repeat(60)}`);
-  console.log("  Scan complete. Full JSON available via --json flag.");
+  console.log(`  Scan ${unread.length > 0 ? "cut short" : "complete"}. Full JSON available via --json flag.`);
   console.log(`${"=".repeat(60)}\n`);
 
   if (process.argv.includes("--json")) {
@@ -86,9 +89,21 @@ async function main() {
     fs.writeFileSync(outputPath, JSON.stringify(scan, null, 2));
     console.log(`  JSON saved to: ${outputPath}\n`);
   }
+
+  // Last, so it's the line people see when the command finishes.
+  if (unread.length > 0) {
+    console.error(`  INCOMPLETE SCAN: ${unread.length} of ${unread.length + contents.size} files couldn't be read.`);
+    console.error("  Their line counts are estimated from file size.");
+    if (rateLimited) {
+      console.error("  GitHub's hourly limit ran out. Run the scan again in an hour" +
+        (token ? "." : ",\n  or set a GITHUB_TOKEN environment variable for a higher limit."));
+    }
+    console.error("");
+  }
 }
 
 main().catch((err) => {
   console.error("Error:", err.message);
-  process.exit(1);
+  // Not process.exit(): on Windows, Node crashes if a connection is still closing.
+  process.exitCode = 1;
 });

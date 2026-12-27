@@ -66,6 +66,8 @@ export interface ScanResult {
     hasDocker: boolean;
     hasEnvExample: boolean;
   };
+  /** Files the scan couldn't open. If any are listed, the numbers are incomplete. */
+  unreadFiles: string[];
 }
 
 export interface AnalysisResult {

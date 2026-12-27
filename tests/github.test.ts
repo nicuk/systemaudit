@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { fetchKeyFiles, fetchRepoInfo, fetchRepoTree, parseGitHubUrl } from "../src/github";
+import type { FileNode } from "../src/types";
 import { withFakeGitHub, type FakeRepo } from "./fixtures/fake-github";
 import { shop } from "./fixtures/shop";
 
@@ -8,8 +9,8 @@ import { shop } from "./fixtures/shop";
 function openFiles(repo: FakeRepo, token?: string) {
   return withFakeGitHub(repo, async (github) => {
     const files = await fetchRepoTree("acme", "shop", "trunk", token);
-    const contents = await fetchKeyFiles("acme", "shop", files, token);
-    return { files, contents, opened: github.fetchedFiles(), requests: github.requests };
+    const { contents, unread, rateLimited } = await fetchKeyFiles("acme", "shop", files, token);
+    return { files, contents, unread, rateLimited, opened: github.fetchedFiles(), requests: github.requests };
   });
 }
 
@@ -52,6 +53,11 @@ describe("repository details", () => {
 });
 
 describe("file list", () => {
+  test("says so when GitHub's limit runs out before it arrives", () =>
+    withFakeGitHub({ files: {}, requestLimit: 0 }, () =>
+      assert.rejects(fetchRepoTree("acme", "shop", "trunk"), /rate limit/i)
+    ));
+
   test("leaves out installed packages and build output, not look-alikes", async () => {
     const { files } = await openFiles({
       files: {
@@ -112,9 +118,38 @@ describe("files that get opened", () => {
     assert.equal(contents.get("package.json"), '{"name":"root"}');
   });
 
-  test("are skipped, not fatal, when GitHub won't return one", async () => {
-    const { contents } = await openFiles({ files: { "gone.ts": 50, "ok.ts": "x" } });
+  test("are all accounted for when every one is read", async () => {
+    const { unread, rateLimited } = await openFiles({ files: { "a.ts": "x", "empty.ts": "" } });
+    assert.deepEqual(unread, []);
+    assert.equal(rateLimited, false);
+  });
+
+  test("are reported, not fatal, when GitHub won't return one", async () => {
+    const { contents, unread, rateLimited } = await openFiles({ files: { "gone.ts": 50, "ok.ts": "x" } });
     assert.deepEqual([...contents.keys()], ["ok.ts"]);
+    assert.deepEqual(unread, ["gone.ts"]);
+    assert.equal(rateLimited, false);
+  });
+
+  test("are reported when GitHub's limit runs out partway", async () => {
+    // One request for the tree, then two of the four files.
+    const { contents, unread, rateLimited } = await openFiles({
+      files: { "a.ts": "x", "b.ts": "x", "c.ts": "x", "d.ts": "x" },
+      requestLimit: 3,
+    });
+    assert.equal(contents.size, 2);
+    assert.deepEqual(unread, ["c.ts", "d.ts"]);
+    assert.equal(rateLimited, true);
+  });
+
+  test("are reported when the connection drops", async () => {
+    const result = await withFakeGitHub({ files: {} }, async () => {
+      globalThis.fetch = () => Promise.reject(new Error("socket hang up"));
+      const file = { path: "a.ts", name: "a.ts", type: "file", size: 1, extension: ".ts", language: "TypeScript" };
+      return fetchKeyFiles("acme", "shop", [file as FileNode]);
+    });
+    assert.deepEqual(result.unread, ["a.ts"]);
+    assert.equal(result.rateLimited, false);
   });
 });
 

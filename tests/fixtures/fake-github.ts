@@ -9,6 +9,8 @@ export interface FakeRepo {
   dirs?: string[];
   /** Answer the repository request with this HTTP status instead. */
   status?: number;
+  /** How many requests GitHub allows before it answers "limit reached". */
+  requestLimit?: number;
 }
 
 export interface FakeRequest {
@@ -28,6 +30,13 @@ export function fakeGitHub(repo: FakeRepo) {
       path: url.pathname,
       authorization: new Headers(init?.headers).get("authorization"),
     });
+
+    if (requests.length > (repo.requestLimit ?? Infinity)) {
+      return Response.json(
+        { message: "API rate limit exceeded" },
+        { status: 403, headers: { "x-ratelimit-remaining": "0" } }
+      );
+    }
 
     const base = "/repos/acme/shop";
     if (url.pathname === base) {

@@ -78,6 +78,7 @@ export async function fetchRepoTree(
     { headers: headers(token) }
   );
 
+  if (isRateLimited(res)) throw new Error("GitHub API rate limit exceeded. Please add a GitHub token.");
   if (!res.ok) throw new Error(`Failed to fetch repo tree: ${res.status}`);
 
   const data = await res.json();
@@ -95,13 +96,22 @@ export async function fetchRepoTree(
     }));
 }
 
+export interface KeyFiles {
+  contents: Map<string, string>;
+  /** Files the scan tried to open and couldn't, so their numbers are estimates. */
+  unread: string[];
+  /** Whether GitHub's request limit is why at least one of them is missing. */
+  rateLimited: boolean;
+}
+
 export async function fetchKeyFiles(
   owner: string,
   name: string,
   files: FileNode[],
   token?: string
-): Promise<Map<string, string>> {
+): Promise<KeyFiles> {
   const contents = new Map<string, string>();
+  let rateLimited = false;
   const keyFiles = selectKeyFiles(files);
 
   const fetches = keyFiles.map(async (file) => {
@@ -110,20 +120,30 @@ export async function fetchKeyFiles(
         `${GITHUB_API}/repos/${owner}/${name}/contents/${file.path}`,
         { headers: headers(token) }
       );
+      if (isRateLimited(res)) rateLimited = true;
       if (!res.ok) return;
 
       const data = await res.json();
-      if (data.encoding === "base64" && data.content) {
+      if (data.encoding === "base64" && typeof data.content === "string") {
         const decoded = Buffer.from(data.content, "base64").toString("utf-8");
         contents.set(file.path, decoded);
       }
     } catch {
-      // Skip files that fail to fetch
+      // One lost file doesn't end the scan. It's reported in `unread`.
     }
   });
 
   await Promise.all(fetches);
-  return contents;
+  const unread = keyFiles.map((file) => file.path).filter((path) => !contents.has(path));
+  return { contents, unread, rateLimited };
+}
+
+function isRateLimited(res: Response): boolean {
+  return (
+    res.status === 429 ||
+    (res.status === 403 &&
+      (res.headers.get("x-ratelimit-remaining") === "0" || res.headers.has("retry-after")))
+  );
 }
 
 function selectKeyFiles(files: FileNode[]): FileNode[] {
